@@ -38,10 +38,18 @@ export default function Home() {
           fetchPriority="high"
         />
         <h1>Your Mac. Wherever you are.</h1>
-        <p>Cheese lets you see and control your Mac from your iPhone, iPad, or another Mac.</p>
+        <p>
+          Control your Mac from your iPhone or iPad. Install the companion app
+          on the Mac you want to control, then get the iPhone or iPad beta
+          through TestFlight.
+        </p>
         <div className={styles.actions}>
-          <a className="button" href={downloadURL}>Download for Mac</a>
-          <a className={`button ${styles.secondary}`} href={testFlightURL}>Join TestFlight</a>
+          <a className="button" href={downloadURL}>
+            Download Mac companion
+          </a>
+          <a className={`button ${styles.secondary}`} href={testFlightURL}>
+            TestFlight for iPhone &amp; iPad
+          </a>
         </div>
       </div>
     </main>

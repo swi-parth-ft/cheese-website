@@ -49,9 +49,13 @@
 }
 
 @media (max-width: 420px) {
+  .actions a {
+    white-space: normal;
+  }
+
   .actions {
     flex-direction: column;
-    max-width: 240px;
+    max-width: 300px;
     margin-inline: auto;
   }
 }
