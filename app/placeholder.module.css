@@ -1,0 +1,57 @@
+.page {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 32px 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 15%, #fff5de, #fff 67%);
+}
+
+.content {
+  width: min(100%, 900px);
+}
+
+.icon {
+  margin: 0 auto clamp(20px, 4svh, 34px);
+  width: clamp(80px, 14svh, 112px);
+  height: auto;
+}
+
+.content h1 {
+  font-size: clamp(42px, 7vw, 80px);
+  text-wrap: balance;
+}
+
+.content p {
+  max-width: 500px;
+  margin: 18px auto 0;
+  font-size: clamp(17px, 2.5vw, 21px);
+  line-height: 1.5;
+  color: #535358;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(24px, 5svh, 38px);
+}
+
+.actions .secondary {
+  color: var(--ink);
+  background: #f0f0f3;
+}
+
+.actions .secondary:hover {
+  background: #e6e6eb;
+}
+
+@media (max-width: 420px) {
+  .actions {
+    flex-direction: column;
+    max-width: 240px;
+    margin-inline: auto;
+  }
+}
