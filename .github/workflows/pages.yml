@@ -3,15 +3,43 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.asset.outputs.publish }}
+      url: ${{ steps.asset.outputs.url }}
+      sha: ${{ steps.asset.outputs.sha }}
+    steps:
+      - id: asset
+        name: Resolve the latest stable installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/swi-parth-ft/cheese-releases/releases/latest > release.json
+          asset=$(jq -ce '.assets[] | select(.name == "Cheese-Mac.dmg" and .state == "uploaded")' release.json)
+          url=$(jq -er '.browser_download_url' <<< "$asset")
+          sha=$(jq -er '.digest | capture("^sha256:(?<hex>[0-9a-f]{64})$").hex' <<< "$asset")
+          publish=true
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            live=$(curl -fsS --max-time 20 https://cheesenmac.com/downloads/Cheese-Mac.sha256 || true)
+            [[ "$live" != "$sha" ]] || publish=false
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
   deploy:
+    needs: release
+    if: needs.release.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -25,6 +53,16 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check
+      - name: Include the verified installer
+        env:
+          DMG_URL: ${{ needs.release.outputs.url }}
+          DMG_SHA: ${{ needs.release.outputs.sha }}
+        run: |
+          mkdir -p out/downloads
+          cd out/downloads
+          curl -fLsS --retry 3 -o Cheese-Mac.dmg "$DMG_URL"
+          echo "$DMG_SHA  Cheese-Mac.dmg" | sha256sum --check
+          echo "$DMG_SHA" > Cheese-Mac.sha256
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

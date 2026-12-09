@@ -32,7 +32,7 @@ const release = (assets) => ({ name: "Cheese 0.5.1 (175)", tag_name: tag, assets
 const checks = [
   ["uses the permanent latest DMG for website download buttons", () => {
     assert.equal(config.exports.macDownloadURL,
-      "https://github.com/swi-parth-ft/cheese-releases/releases/latest/download/Cheese-Mac.dmg");
+      "/downloads/Cheese-Mac.dmg");
   }],
   ["selects the DMG and exposes its release details", () => {
     const selected = selectMacRelease(release([app]));
