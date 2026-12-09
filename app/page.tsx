@@ -1,31 +1,9 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { selectMacRelease } from "../lib/releases";
-import { releasePage } from "../lib/site-config";
+import { macDownloadURL } from "../lib/site-config";
 import styles from "./placeholder.module.css";
 
 const testFlightURL = "https://testflight.apple.com/join/n5vXxaqs";
 
 export default function Home() {
-  const [downloadURL, setDownloadURL] = useState(releasePage);
-
-  useEffect(() => {
-    const abort = new AbortController();
-    fetch("https://api.github.com/repos/swi-parth-ft/cheese-releases/releases/latest", {
-      signal: abort.signal,
-    })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        const release = selectMacRelease(data);
-        if (release) setDownloadURL(release.downloadURL);
-      })
-      .catch(() => {
-        // Keep the release page as a fallback when the API is unavailable.
-      });
-    return () => abort.abort();
-  }, []);
-
   return (
     <main className={styles.page}>
       <div className={styles.content}>
@@ -43,8 +21,8 @@ export default function Home() {
           on the Mac you want to control, then get the iPhone or iPad beta
           through TestFlight.
         </p>
-        <div className={styles.actions}>
-          <a className="button" href={downloadURL}>
+        <div className={styles.actions} id="download">
+          <a className="button" href={macDownloadURL}>
             Download Mac companion
           </a>
           <a className={`button ${styles.secondary}`} href={testFlightURL}>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "../../components/site-chrome";
+import { macDownloadURL } from "../../lib/site-config";
 
 export const metadata: Metadata = {
   title: "Getting started & support — Cheese",
@@ -34,16 +35,14 @@ export default function SupportPage() {
             </p>
             <ol>
               <li>
-                <a href="/#download">Download Cheese for Mac</a>. The current
-                download is a ZIP archive.
+                <a href={macDownloadURL}>Download Cheese for Mac</a>.
               </li>
               <li>
-                Open the ZIP, then move Cheese.app into your Applications
-                folder.
+                Open the DMG and drag Cheese onto the Applications shortcut.
               </li>
               <li>
-                Open Cheese and follow the permission prompts. Cheese also stays
-                available from its menu bar icon.
+                Open Cheese from Applications and follow the permission prompts.
+                Cheese also stays available from its menu bar icon.
               </li>
             </ol>
             <p>

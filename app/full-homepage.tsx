@@ -12,7 +12,7 @@ import {
 import { SiteHeader, SiteFooter } from "../components/site-chrome";
 import { Hardware } from "../components/hardware";
 import { Highlights } from "../components/highlights";
-import { appStoreURL, releasePage } from "../lib/site-config";
+import { appStoreURL, macDownloadURL, releasePage } from "../lib/site-config";
 import { selectMacRelease } from "../lib/releases";
 const questions = [
   [
@@ -42,7 +42,6 @@ const questions = [
 ];
 export default function Home() {
   const root = useRef<HTMLElement>(null);
-  const [downloadURL, setDownloadURL] = useState(releasePage);
   const [version, setVersion] = useState<string | null>(null);
   useEffect(() => {
     const abort = new AbortController();
@@ -50,7 +49,6 @@ export default function Home() {
       .then((r) => (r.ok ? r.json() : null))
       .then((r) => {
         const release = selectMacRelease(r);
-        if (release) setDownloadURL(release.downloadURL);
         if (release?.version) setVersion(release.version);
       })
       .catch(() => {});
@@ -95,7 +93,7 @@ export default function Home() {
           </div>
 
           <div className="hero-actions">
-            <a className="button" href={downloadURL}>
+            <a className="button" href={macDownloadURL}>
               Download for Mac
             </a>
             <p className="hero-availability">
@@ -245,8 +243,8 @@ export default function Home() {
                 <span>1</span>
                 <h3>Meet your Mac.</h3>
                 <p>
-                  Download Cheese. Open it on your Mac and follow the permission
-                  prompts.
+                  Open the downloaded DMG, drag Cheese to Applications, then open
+                  it from Applications and follow the permission prompts.
                 </p>
               </div>
               <div>
@@ -282,7 +280,7 @@ export default function Home() {
             <h2>Mac. Meet Cheese.</h2>
             <p>A little more freedom for the Mac you love.</p>
             <div className="download-actions">
-              <a className="button" href={downloadURL}>
+              <a className="button" href={macDownloadURL}>
                 Download for Mac <ArrowDown size={17} />
               </a>
               {appStoreURL ? (

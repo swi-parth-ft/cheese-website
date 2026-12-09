@@ -8,34 +8,47 @@ const source = readFileSync(new URL("../lib/releases.ts", import.meta.url), "utf
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS },
 }).outputText;
+const configSource = readFileSync(new URL("../lib/site-config.ts", import.meta.url), "utf8");
+const config = { exports: {} };
+vm.runInNewContext(ts.transpileModule(configSource, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS },
+}).outputText, config, { filename: "site-config.js" });
 const sandbox = {
   exports: {},
-  URL,
   require(id) {
     assert.equal(id, "./site-config");
-    return { releasePage: "https://github.com/swi-parth-ft/cheese-releases/releases/latest" };
+    return config.exports;
   },
 };
 vm.runInNewContext(compiled, sandbox, { filename: "releases.js" });
 const { selectMacRelease } = sandbox.exports;
+const tag = "mac-0.5.1-175";
 const app = {
-  name: "Cheese-0.5.1-171-arm64.zip",
-  browser_download_url: "https://github.com/swi-parth-ft/cheese-releases/releases/download/mac-0.5.1-171/Cheese-0.5.1-171-arm64.zip",
-  size: 218_532_150,
+  name: "Cheese-Mac.dmg",
+  browser_download_url: `https://github.com/swi-parth-ft/cheese-releases/releases/download/${tag}/Cheese-Mac.dmg`,
+  size: 220_864_921,
 };
-const release = (assets) => ({ name: "Cheese 0.5.1 (171)", assets });
+const release = (assets) => ({ name: "Cheese 0.5.1 (175)", tag_name: tag, assets });
 const checks = [
-  ["selects the full Apple silicon app and exposes its release details", () => {
+  ["uses the permanent latest DMG for website download buttons", () => {
+    assert.equal(config.exports.macDownloadURL,
+      "https://github.com/swi-parth-ft/cheese-releases/releases/latest/download/Cheese-Mac.dmg");
+  }],
+  ["selects the DMG and exposes its release details", () => {
     const selected = selectMacRelease(release([app]));
-    assert.equal(selected.name, "Cheese 0.5.1 (171)");
+    assert.equal(selected.name, "Cheese 0.5.1 (175)");
     assert.equal(selected.version, "0.5.1");
-    assert.equal(selected.sizeMB, 219);
+    assert.equal(selected.sizeMB, 221);
     assert.equal(selected.downloadURL, app.browser_download_url);
   }],
-  ["skips the update-only archive even when it appears first", () => {
-    const updater = { ...app, name: "Cheese-Update-Setup.zip" };
-    assert.equal(selectMacRelease(release([updater])), null);
-    assert.equal(selectMacRelease(release([updater, app])).downloadURL, app.browser_download_url);
+  ["skips the updater ZIP and setup archive", () => {
+    const updater = { ...app, name: "Cheese-0.5.1-175-arm64.zip" };
+    const setup = { ...app, name: "Cheese-Update-Setup.zip" };
+    assert.equal(selectMacRelease(release([updater, setup])), null);
+    assert.equal(selectMacRelease(release([setup, updater, app])).downloadURL, app.browser_download_url);
+  }],
+  ["rejects an installer from a different release tag", () => {
+    assert.equal(selectMacRelease(release([{ ...app, browser_download_url: app.browser_download_url.replace(tag, "mac-0.5.1-174") }])), null);
   }],
   ["rejects legacy DMG assets", () => {
     assert.equal(selectMacRelease(release([{ ...app, name: "Cheese.dmg" }])), null);
