@@ -63,6 +63,7 @@ jobs:
           curl -fLsS --retry 3 -o Cheese-Mac.dmg "$DMG_URL"
           echo "$DMG_SHA  Cheese-Mac.dmg" | sha256sum --check
           echo "$DMG_SHA" > Cheese-Mac.sha256
+          node ../../scripts/prepare-download.mjs .
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

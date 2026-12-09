@@ -1,6 +1,7 @@
+import { MacDownload } from "../../components/mac-download";
 import type { Metadata } from "next";
 import { SiteHeader, SiteFooter } from "../../components/site-chrome";
-import { macDownloadURL } from "../../lib/site-config";
+
 
 export const metadata: Metadata = {
   title: "Getting started & support — Cheese",
@@ -35,7 +36,7 @@ export default function SupportPage() {
             </p>
             <ol>
               <li>
-                <a href={macDownloadURL}>Download Cheese for Mac</a>.
+                <MacDownload>Download Cheese for Mac</MacDownload>.
               </li>
               <li>
                 Open the DMG and drag Cheese onto the Applications shortcut.

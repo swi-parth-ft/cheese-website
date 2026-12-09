@@ -1,4 +1,5 @@
 "use client";
+import { MacDownload } from "../components/mac-download";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -12,7 +13,7 @@ import {
 import { SiteHeader, SiteFooter } from "../components/site-chrome";
 import { Hardware } from "../components/hardware";
 import { Highlights } from "../components/highlights";
-import { appStoreURL, macDownloadURL, releasePage } from "../lib/site-config";
+import { appStoreURL, releasePage } from "../lib/site-config";
 import { selectMacRelease } from "../lib/releases";
 const questions = [
   [
@@ -93,9 +94,9 @@ export default function Home() {
           </div>
 
           <div className="hero-actions">
-            <a className="button" href={macDownloadURL}>
+            <MacDownload className="button">
               Download for Mac
-            </a>
+            </MacDownload>
             <p className="hero-availability">
               Free for Mac. iPhone and iPad coming soon.
             </p>
@@ -280,9 +281,9 @@ export default function Home() {
             <h2>Mac. Meet Cheese.</h2>
             <p>A little more freedom for the Mac you love.</p>
             <div className="download-actions">
-              <a className="button" href={macDownloadURL}>
+              <MacDownload className="button">
                 Download for Mac <ArrowDown size={17} />
-              </a>
+              </MacDownload>
               {appStoreURL ? (
                 <a className="button button-outline" href={appStoreURL}>
                   Download on the App Store

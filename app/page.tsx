@@ -1,4 +1,4 @@
-import { macDownloadURL } from "../lib/site-config";
+import { MacDownload } from "../components/mac-download";
 import styles from "./placeholder.module.css";
 
 const testFlightURL = "https://testflight.apple.com/join/n5vXxaqs";
@@ -22,9 +22,9 @@ export default function Home() {
           through TestFlight.
         </p>
         <div className={styles.actions} id="download">
-          <a className="button" href={macDownloadURL}>
+          <MacDownload className="button">
             Download Mac companion
-          </a>
+          </MacDownload>
           <a className={`button ${styles.secondary}`} href={testFlightURL}>
             TestFlight for iPhone &amp; iPad
           </a>
